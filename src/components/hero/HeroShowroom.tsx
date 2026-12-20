@@ -76,11 +76,21 @@ export function HeroShowroom({
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-headline-line", {
-        x: (i) => (i % 2 === 0 ? -34 : 34),
+        y: 20,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
+        duration: 0.8,
+        stagger: 0.1,
         ease: "power3.out",
+        clearProps: "transform",
+      });
+      gsap.from(".hero-description-reveal", {
+        y: 14,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        delay: 0.35,
+        ease: "power3.out",
+        clearProps: "transform",
       });
       gsap.from(".hero-speaker-node", {
         scale: 0.6,
@@ -235,8 +245,8 @@ export function HeroShowroom({
         />
       </div>
 
-      {/* Bottom Overlay Row */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-16 z-20 flex flex-col justify-between gap-4 px-5 lg:bottom-6 lg:flex-row lg:items-end lg:px-6 xl:px-10">
+      {/* Bottom Overlay Row (Desktop) / Top-Left Text Safe Area (Mobile) */}
+      <div className="pointer-events-none absolute inset-x-0 top-[152px] z-20 flex flex-col justify-between gap-4 px-5 lg:top-auto lg:bottom-6 lg:flex-row lg:flex-wrap lg:items-end lg:px-6 xl:px-10 2xl:flex-nowrap">
         <div className="flex items-end gap-4">
           <RoomMiniMap
             room={room}
@@ -250,18 +260,29 @@ export function HeroShowroom({
             }}
           />
 
-          <div className="max-w-[360px] xl:max-w-[440px]">
-            <h1 className="typo-hero text-[#242424]">
+          <div className="relative max-w-[360px] xl:max-w-[440px] 2xl:max-w-[520px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-6 -inset-y-5 -z-0 lg:-inset-x-8 lg:-inset-y-6"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 25% 58%, rgba(247, 245, 240, 0.82) 0%, rgba(247, 245, 240, 0.45) 52%, rgba(247, 245, 240, 0) 80%)",
+              }}
+            />
+            <h1 className="typo-hero relative z-10 text-[#1E1D1B]">
               {room.headlineLines.map((line) => (
-                <span key={line} className="hero-headline-line block uppercase">
+                <span
+                  key={line}
+                  className="hero-headline-line block uppercase sm:whitespace-nowrap"
+                >
                   {line}
                 </span>
               ))}
             </h1>
-            <p className="mt-2 max-w-[380px] text-[13px] leading-relaxed text-[#57534E]">
+            <p className="hero-description-reveal relative z-10 mt-3.5 max-w-[480px] text-[14px] leading-[1.6] text-[#3A3834] lg:text-[15.5px]">
               {room.description}
             </p>
-            <p className="mt-1 hidden max-w-[420px] text-[11px] text-[#77736C] sm:block">
+            <p className="hero-description-reveal relative z-10 mt-2.5 max-w-[460px] text-[11.5px] leading-[1.55] text-[#6A665F] lg:text-[12.5px]">
               Discover premium home audio systems, home theatre solutions and
               professional audio installation services in Tirupur and
               Coimbatore.
@@ -279,7 +300,7 @@ export function HeroShowroom({
           onApplyRecommendation={handleSelectPreset}
         />
 
-        <div className="hidden lg:block">
+        <div className="hidden lg:ml-auto lg:block 2xl:ml-0">
           <HeroCTAs
             onExploreSpace={onExploreSpace}
             onBookDemo={() => onBookDemo(activeRoom)}
