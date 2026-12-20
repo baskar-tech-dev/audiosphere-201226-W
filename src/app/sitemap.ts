@@ -3,6 +3,8 @@ import { PRODUCT_CATEGORIES } from "@/data/products";
 import { LOCATION_SLUGS } from "@/data/locations";
 import { ROOM_ORDER } from "@/data/rooms";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://audiosphere.in";
 
