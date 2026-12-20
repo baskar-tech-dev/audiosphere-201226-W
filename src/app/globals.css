@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f5f0;
+  --surface: #ffffff;
+  --foreground: #242424;
+  --muted-foreground: #77736c;
+  --accent-gold: #c69b50;
+  --accent-sky: #83a9b5;
+  --border-warm: #e8e3da;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-body: var(--font-body);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+/* Responsive Editorial Typography */
+.typo-hero {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(2.35rem, 3.6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.typo-section {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(2.35rem, 5vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.typo-lead {
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Hide default cursor only when desktop custom cursor is mounted */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active select,
+  body.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Warm White Translucent Glassmorphism */
+.luxury-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid rgba(232, 227, 218, 0.9);
+  box-shadow:
+    0 18px 44px rgba(36, 36, 36, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.luxury-pill {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  border: 1px solid rgba(232, 227, 218, 0.95);
+  box-shadow:
+    0 8px 24px rgba(36, 36, 36, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Subtle Acoustic Wave Animations (Warm Gold & Sky Blue) */
+@keyframes soundWaveExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes subwooferPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.16);
+    opacity: 0.25;
+  }
+}
+
+@keyframes sunlightDrift {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate3d(1.5%, 1%, 0) scale(1.03);
+  }
+}
+
+@keyframes zoneBreath {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.015);
+  }
+}
+
+.animate-sound-wave {
+  animation: soundWaveExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-sound-wave-delayed {
+  animation: soundWaveExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+.animate-sub-pulse {
+  animation: subwooferPulse 1.8s ease-in-out infinite;
+}
+
+.animate-sunlight-drift {
+  animation: sunlightDrift 10s ease-in-out infinite;
+}
+
+.animate-zone-breath {
+  animation: zoneBreath 4.5s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal mobile room pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sound-wave,
+  .animate-sound-wave-delayed,
+  .animate-sub-pulse,
+  .animate-sunlight-drift,
+  .animate-zone-breath,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
