@@ -33,7 +33,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://audiosphere.in"),
+  metadataBase: new URL("https://audiosphere.bizlinkmini.com"),
   title: {
     default:
       "AudioSphere — Home Audio, Home Theatre & Acoustic Installation in Tirupur & Coimbatore",
@@ -44,21 +44,34 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [{ url: "/images/logo-icon.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/images/logo-icon.png", type: "image/png", sizes: "512x512" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
+    url: "https://audiosphere.bizlinkmini.com",
     siteName: "AudioSphere",
     title: "AudioSphere — Bright Luxury Home Audio & Home Theatre Showroom",
     description:
       "Explore interactive 3D rooms, speakers, and architectural audio installation across Tirupur and Coimbatore.",
     images: [
       {
-        url: "/images/rooms/living-room.jpg",
-        width: 1408,
-        height: 768,
-        alt: "AudioSphere sunlit luxury living room audio showroom",
+        url: "/images/og-logo.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "AudioSphere — Experience the Sound | Home Audio & Home Theatre Showroom",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AudioSphere — Bright Luxury Home Audio & Home Theatre Showroom",
+    description:
+      "Explore interactive 3D rooms, speakers, and architectural audio installation across Tirupur and Coimbatore.",
+    images: ["/images/og-logo.png"],
   },
 };
 

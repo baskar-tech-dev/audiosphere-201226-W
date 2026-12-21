@@ -27,6 +27,12 @@ export async function generateMetadata({
     openGraph: {
       title: room.seoTitle,
       description: room.seoDescription,
+      images: [room.image, "/images/og-logo.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: room.seoTitle,
+      description: room.seoDescription,
       images: [room.image],
     },
   };

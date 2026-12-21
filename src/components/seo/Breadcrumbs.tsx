@@ -16,7 +16,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       "@type": "ListItem",
       position: idx + 1,
       name: item.label,
-      item: `https://audiosphere.in${item.href}`,
+      item: `https://audiosphere.bizlinkmini.com${item.href}`,
     })),
   };
 

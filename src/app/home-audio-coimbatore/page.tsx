@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: config.seoTitle,
     description: config.metaDescription,
+    images: [config.heroImage, "/images/og-logo.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: config.seoTitle,
+    description: config.metaDescription,
     images: [config.heroImage],
   },
 };

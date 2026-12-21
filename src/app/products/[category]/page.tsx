@@ -28,6 +28,12 @@ export async function generateMetadata({
     openGraph: {
       title: category.seoTitle,
       description: category.seoDescription,
+      images: [category.image, "/images/og-logo.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: category.seoTitle,
+      description: category.seoDescription,
       images: [category.image],
     },
   };

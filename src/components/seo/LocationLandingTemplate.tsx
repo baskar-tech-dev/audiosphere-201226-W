@@ -19,7 +19,7 @@ export function LocationLandingTemplate({
     "@type": "LocalBusiness",
     name: "AudioSphere",
     description: config.metaDescription,
-    url: `https://audiosphere.in/${config.slug}`,
+    url: `https://audiosphere.bizlinkmini.com/${config.slug}`,
     telephone: "+91-9894389653",
     areaServed: [
       { "@type": "City", name: "Tirupur" },

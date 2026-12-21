@@ -32,6 +32,12 @@ export async function generateMetadata({
     openGraph: {
       title: `${product.name} | AudioSphere`,
       description: product.summary,
+      images: [product.image, "/images/og-logo.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | AudioSphere`,
+      description: product.summary,
       images: [product.image],
     },
   };
@@ -58,7 +64,7 @@ export default async function ProductDetailPage({
       "@type": "Brand",
       name: product.manufacturer,
     },
-    image: `https://audiosphere.in${product.image}`,
+    image: `https://audiosphere.bizlinkmini.com${product.image}`,
   };
 
   return (
